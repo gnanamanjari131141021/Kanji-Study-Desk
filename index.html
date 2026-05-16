@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N5 and N4 Kanji Study</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">JLPT N5 + N4</p>
+      <h1>Kanji Study Desk</h1>
+    </div>
+    <div class="stats">
+      <span id="shownCount">0</span>
+      <small>cards shown</small>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="controls">
+      <section class="themePanel">
+        <p class="panelLabel">Theme</p>
+        <div class="segmented themeSwitch" aria-label="Theme">
+          <button class="active" type="button" data-theme="light">Light</button>
+          <button type="button" data-theme="dark">Dark</button>
+        </div>
+      </section>
+
+      <label class="search">
+        <span>Search</span>
+        <input id="searchInput" type="search" placeholder="kanji, meaning, reading, romaji">
+      </label>
+
+      <div class="segmented" aria-label="Level filter">
+        <button class="active" data-level="all">All</button>
+        <button data-level="N5">N5</button>
+        <button data-level="N4">N4</button>
+      </div>
+
+      <label class="search">
+        <span>Chapter</span>
+        <select id="chapterSelect" aria-label="Choose a chapter"></select>
+      </label>
+
+      <div class="segmented modeSwitch" aria-label="Study mode">
+        <button class="active" data-mode="learn">Learn</button>
+        <button data-mode="test">Test</button>
+      </div>
+
+      <section class="specialTests">
+        <p class="panelLabel">Special Tests</p>
+        <label class="testSize">
+          <span>Kanji count</span>
+          <select id="testSizeSelect" aria-label="Special test kanji count">
+            <option value="20">20 random kanji</option>
+            <option value="30" selected>30 random kanji</option>
+            <option value="40">40 random kanji</option>
+          </select>
+        </label>
+        <button type="button" data-special-test="N5">N5 random test</button>
+        <button type="button" data-special-test="N4">N4 random test</button>
+        <button type="button" data-special-test="all">All kanji random test</button>
+        <button type="button" data-special-test="allFull">Every kanji test</button>
+      </section>
+    </aside>
+
+    <section>
+      <section class="chapterPanel">
+        <div>
+          <p class="panelLabel" id="chapterKicker">Chapter 1</p>
+          <h2 id="chapterTitle">Numbers, Time, and First Verbs</h2>
+          <p id="chapterDescription"></p>
+        </div>
+        <div class="chapterMeta">
+          <span id="chapterCount">0</span>
+          <small>kanji in chapter</small>
+        </div>
+      </section>
+
+      <section id="quizPanel" class="quizPanel" hidden>
+        <div class="quizTop">
+          <div>
+            <p class="panelLabel">Chapter Test</p>
+            <h2 id="quizPrompt"></h2>
+          </div>
+          <div class="scoreBox">
+            <span id="quizScore">0 / 0</span>
+            <small>score</small>
+          </div>
+        </div>
+        <div id="quizChoices" class="quizChoices"></div>
+        <div class="quizActions">
+          <button id="nextQuestion" type="button">Next question</button>
+          <button id="restartQuiz" type="button">Restart</button>
+        </div>
+        <p id="quizFeedback" class="quizFeedback"></p>
+        <button id="nextLesson" class="nextLesson" type="button" hidden>Next lesson</button>
+      </section>
+
+      <div class="toolbar">
+        <p id="resultLabel">All kanji</p>
+        <select id="sortSelect" aria-label="Sort kanji">
+          <option value="number">PDF order</option>
+          <option value="meaning">Meaning</option>
+          <option value="level">Level</option>
+        </select>
+      </div>
+
+      <section id="studyPanel" class="studyPanel">
+        <div id="kanjiGrid" class="kanjiGrid"></div>
+        <div class="studyNav" hidden>
+          <button id="previousKanji" type="button">Previous</button>
+          <span id="studyProgress">1 / 27</span>
+          <button id="nextKanji" type="button">Next</button>
+        </div>
+        <label class="notesPanel" hidden>
+          <span>Notes</span>
+          <textarea id="kanjiNotes" rows="6" placeholder="Write your memory trick, doubts, example sentence, or anything you want to remember."></textarea>
+          <small id="notesStatus">Saved automatically</small>
+        </label>
+      </section>
+    </section>
+  </main>
+
+  <script src="kanji-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
